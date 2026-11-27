@@ -6,7 +6,7 @@
   <title>Order Online — The IceBox Frozen Treats</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Ranchers&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="icebox-grid.css">
+  <link rel="stylesheet" href="iceboxgrid.css">
   <style>
     :root {
       --blue-dark: #0083B0;
@@ -54,7 +54,7 @@
     }
 
     /* ── PAGE ── */
-    .page { max-width: 1200px; margin-inline: auto; padding: 2rem 1.5rem; }
+    .page { max-width: 1200px; margin-inline: auto; padding: 1.5rem 1rem 2rem; }
 
     h1 {
       font-size: clamp(2rem, 5vw, 4rem);
@@ -64,24 +64,24 @@
     }
 
     h2 {
-      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
       color: var(--ice);
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
     }
 
     /* ── CATEGORY TABS ── */
     .category-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
       justify-content: center;
-      margin: 1.5rem 0;
+      margin: 1rem 0 0.9rem;
     }
 
     .cat-tab {
       font-family: "Ranchers", system-ui;
-      font-size: 0.95rem;
-      padding: 0.4em 1.1em;
+      font-size: 0.82rem;
+      padding: 0.35em 0.9em;
       border-radius: 2em;
       background: rgba(255,255,255,0.15);
       color: white;
@@ -110,21 +110,41 @@
     .cart-banner a { color: white; text-decoration: underline; margin-left: 0.5rem; }
 
     /* ── CATEGORY SECTION ── */
-    .category-section { margin-bottom: 3rem; }
+    .category-section { margin-bottom: 2rem; }
     .category-heading {
       font-family: "Ranchers", system-ui;
-      font-size: 1.8rem;
+      font-size: 1.45rem;
       color: white;
-      border-bottom: 2px solid rgba(255,255,255,0.3);
-      padding-bottom: 0.4rem;
-      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
     }
 
     /* ── PRODUCT GRID ── */
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1200px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ── PRODUCT CARD ── */
@@ -135,6 +155,11 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.2s, box-shadow 0.2s;
+      aspect-ratio: 4 / 3;
+      height: 100%;
+      width: 100%;
+      align-self: stretch;
+      min-height: 0;
     }
     .product-card:hover {
       transform: translateY(-4px);
@@ -142,47 +167,79 @@
     }
     .product-card img {
       width: 100%;
-      height: 180px;
-      object-fit: cover;
+      height: 40%;
+      flex-shrink: 0;
+      object-fit: contain;
+      background: rgba(255,255,255,0.35);
+      display: block;
     }
     .product-card .card-body {
-      padding: 1.2rem;
+      padding: 0.9rem 0.9rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      align-items: stretch;
+      gap: 0.45rem;
       flex: 1;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
     }
-    .product-card h3 { font-size: 1.2rem; color: var(--blue-dark); }
-    .product-card p  { font-size: 0.85rem; color: #555; font-family: system-ui; flex: 1; }
-    .product-price   { font-size: 1.4rem; color: var(--blue-dark); font-weight: bold; }
+    .product-card h3 {
+      font-size: 1.05rem;
+      color: var(--blue-dark);
+      line-height: 1.25;
+      margin: 0;
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+    }
+    .product-card p {
+      font-size: 0.8rem;
+      color: #555;
+      font-family: system-ui;
+      flex: 1;
+      line-height: 1.45;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-price {
+      font-size: 1.2rem;
+      color: var(--blue-dark);
+      font-weight: bold;
+      margin-top: auto;
+    }
 
     /* ── SIZE BADGE ── */
     .size-badge {
       display: inline-block;
       font-family: "Ranchers", system-ui;
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       background: var(--blue-dark);
       color: white;
-      padding: 0.15em 0.7em;
+      padding: 0.12em 0.65em;
       border-radius: 2em;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
       align-self: flex-start;
     }
 
     /* ── ADD TO CART FORM ── */
     .add-form {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       align-items: center;
       margin-top: auto;
     }
     .qty-input {
-      width: 55px;
-      padding: 0.4em 0.5em;
+      width: 48px;
+      padding: 0.32em 0.35em;
       border: 2px solid var(--blue-dark);
       border-radius: 0.5em;
       font-family: "Ranchers", system-ui;
-      font-size: 1rem;
+      font-size: 0.9rem;
       color: var(--blue-dark);
       text-align: center;
     }
@@ -190,10 +247,10 @@
     /* ── BUTTONS ── */
     .btn {
       font-family: "Ranchers", system-ui;
-      font-size: 1rem;
+      font-size: 0.9rem;
       border: none;
       border-radius: 0.6em;
-      padding: 0.5em 1.2em;
+      padding: 0.45em 0.9em;
       cursor: pointer;
       transition: opacity 0.15s, transform 0.1s;
       text-decoration: none;
@@ -395,12 +452,12 @@
         <div class="card-body">
           <span class="size-badge">X-Large</span>
           <h3>Strawberry Lemonade Or Cherry Water Ice — X-Large</h3>
-=======
+
         <img src="pinaandmangowi.png" alt="Water Ice X-Large" onerror="this.src='https://placehold.co/400x180/00B4DB/white?text=Water+Ice'">
         <div class="card-body">
           <span class="size-badge">X-Large</span>
           <h3>Pina Coldada Water Ice — X-Large</h3>
->>>>>>> dbc5663 (ok)
+
           <p>X-Large water ice. 15+ flavors available.</p>
           <div class="product-price">$9.00</div>
           <div class="add-form">
@@ -420,7 +477,7 @@
   <div class="category-section" data-category="gelati">
     <h2 class="category-heading">Gelati</h2>
     <div class="product-grid">
-<<<<<<< HEAD
+
       
       <div class="product-card">
         <img src="cottoncandygelatiwjimmys.png" alt="Gelati Small" onerror="this.src='https://placehold.co/400x180/00B4DB/white?text=Gelati'">
@@ -464,12 +521,12 @@
         <div class="card-body">
           <span class="size-badge">Medium</span>
           <h3>Sour Rainbow Gelati</h3>
-=======
+
         <img src="doublegelati.png" alt="Gelati Medium" onerror="this.src='https://placehold.co/400x180/00B4DB/white?text=Gelati'">
         <div class="card-body">
           <span class="size-badge">Medium</span>
           <h3>Gelati — Medium</h3>
->>>>>>> dbc5663 (ok)
+
           <p>Water ice layered with soft serve ice cream. Medium size. Pick your favorite flavor combo.</p>
           <div class="product-price">$5.00</div>
           <div class="add-form">
@@ -482,13 +539,13 @@
       <div class="product-card">
         <img src="mangogelati.png" alt="Gelati Large" onerror="this.src='https://placehold.co/400x180/00B4DB/white?text=Gelati'">
         <div class="card-body">
-<<<<<<< HEAD
+
           <span class="size-badge">LARGE</span>
           <h3>Mango Gelati</h3>
-=======
+
           <span class="size-badge">Large</span>
           <h3>Gelati — Large</h3>
->>>>>>> dbc5663 (ok)
+
           <p>Water ice layered with soft serve ice cream. Large size. Pick your favorite flavor combo.</p>
           <div class="product-price">$6.50</div>
           <div class="add-form">
@@ -501,13 +558,8 @@
       <div class="product-card">
         <img src="trop.png" alt="Gelati X-Large" onerror="this.src='https://placehold.co/400x180/00B4DB/white?text=Gelati'">
         <div class="card-body">
-<<<<<<< HEAD
           <span class="size-badge">X-LARGE</span>
           <h3>Tropical Rainbow Gelati</h3>
-=======
-          <span class="size-badge">X-Large</span>
-          <h3>Gelati — X-Large</h3>
->>>>>>> dbc5663 (ok)
           <p>Water ice layered with soft serve ice cream. X-Large size. Perfect for sharing!</p>
           <div class="product-price">$10.00</div>
           <div class="add-form">
@@ -532,11 +584,7 @@
         <img src="gbicecream.png" alt="Soft Serve Small" onerror="this.src='https://placehold.co/400x180/00B4DB/white?text=Ice+Cream'">
         <div class="card-body">
           <span class="size-badge">Small</span>
-<<<<<<< HEAD
           <h3>Vanilla Ice Cream with gummy bears — Small</h3>
-=======
-          <h3>Soft Serve — Small</h3>
->>>>>>> dbc5663 (ok)
           <p>Flavors: Vanilla, Strawberry, Chocolate, Cookies & Cream, Mint Choc Chip, Butter Pecan, Coffee, Strawberry Cheesecake, Birthday Cake, Black Sweet Cherry, Sugar Free Vanilla.</p>
           <div class="product-price">$4.00</div>
           <div class="add-form">
@@ -564,11 +612,7 @@
         <img src="cinnabunice.png" alt="Soft Serve Large" onerror="this.src='https://placehold.co/400x180/00B4DB/white?text=Ice+Cream'">
         <div class="card-body">
           <span class="size-badge">Large</span>
-<<<<<<< HEAD
           <h3> Cinnabun Ice Cream — Large</h3>
-=======
-          <h3>Soft Serve — Large</h3>
->>>>>>> dbc5663 (ok)
           <p>Flavors: Vanilla, Strawberry, Chocolate, Cookies & Cream, Mint Choc Chip, Butter Pecan, Coffee, Strawberry Cheesecake, Birthday Cake, Black Sweet Cherry, Sugar Free Vanilla.</p>
           <div class="product-price">$7.00</div>
           <div class="add-form">
@@ -1196,6 +1240,280 @@
           <div class="add-form">
             <input type="number" class="qty-input" value="1" min="1" max="99">
             <button class="btn btn-primary" onclick="addToCart(this, 'topping_cherries', 'Cherries', 75)">Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Additional food images from the project folder -->
+  <div class="category-section" data-category="featured">
+    <h2 class="category-heading">Featured Food &amp; Treats</h2>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="birthdaygel.png" alt="Birthday gelati">
+        <div class="card-body">
+          <span class="size-badge">Featured</span>
+          <h3>Birthday Gelati</h3>
+          <p>Layered water ice and soft serve topped for a birthday celebration.</p>
+          <div class="product-price">$6.50</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_birthday_gelati', 'Birthday Gelati', 650)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="brbie.jpeg" alt="Barbie frozen treat">
+        <div class="card-body">
+          <span class="size-badge">Featured</span>
+          <h3>Barbie Frozen Treat</h3>
+          <p>A colorful frozen treat made for a fun and festive order.</p>
+          <div class="product-price">$6.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_barbie_treat', 'Barbie Frozen Treat', 600)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="cherrysundae.png" alt="Cherry sundae">
+        <div class="card-body">
+          <span class="size-badge">Sundae</span>
+          <h3>Cherry Sundae</h3>
+          <p>Soft serve with cherry topping for a classic sundae finish.</p>
+          <div class="product-price">$6.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_cherry_sundae', 'Cherry Sundae', 600)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="cinchkwaff.png" alt="Cinnamon churro waffle">
+        <div class="card-body">
+          <span class="size-badge">Waffle</span>
+          <h3>Cinnamon Churro Waffle</h3>
+          <p>A warm cinnamon waffle dessert with a sweet, crisp finish.</p>
+          <div class="product-price">$7.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_cinnamon_waffle', 'Cinnamon Churro Waffle', 700)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="cinnabuncone.png" alt="Cinnabun cone">
+        <div class="card-body">
+          <span class="size-badge">Cone</span>
+          <h3>Cinnabun Cone</h3>
+          <p>A cinnamon-forward cone treat made for soft serve lovers.</p>
+          <div class="product-price">$5.50</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_cinnabun_cone', 'Cinnabun Cone', 550)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="cttnndmang.png" alt="Cotton candy and mango treat">
+        <div class="card-body">
+          <span class="size-badge">Water Ice</span>
+          <h3>Cotton Candy &amp; Mango</h3>
+          <p>A bright combination of cotton candy and mango water ice flavors.</p>
+          <div class="product-price">$4.50</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_cotton_mango', 'Cotton Candy & Mango Water Ice', 450)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="deal copy.jpg" alt="IceBox frozen treat deal">
+        <div class="card-body">
+          <span class="size-badge">Featured</span>
+          <h3>IceBox Treat Deal</h3>
+          <p>A featured combination of frozen treats for sharing.</p>
+          <div class="product-price">$8.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_treat_deal', 'IceBox Treat Deal', 800)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="friedoreo.png" alt="Fried Oreos">
+        <div class="card-body">
+          <span class="size-badge">Dessert</span>
+          <h3>Fried Oreos</h3>
+          <p>Warm fried Oreos dusted with sweetness for a shareable dessert.</p>
+          <div class="product-price">$6.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_fried_oreos', 'Fried Oreos', 600)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="icecrepe.jpg" alt="Ice cream crepe">
+        <div class="card-body">
+          <span class="size-badge">Dessert</span>
+          <h3>Ice Cream Crepe</h3>
+          <p>A sweet crepe filled with a cool IceBox frozen treat.</p>
+          <div class="product-price">$8.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_ice_cream_crepe', 'Ice Cream Crepe', 800)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="iceparfait.png" alt="Ice cream parfait">
+        <div class="card-body">
+          <span class="size-badge">Parfait</span>
+          <h3>Ice Cream Parfait</h3>
+          <p>Layers of creamy ice cream and sweet toppings in a parfait cup.</p>
+          <div class="product-price">$7.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_ice_cream_parfait', 'Ice Cream Parfait', 700)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="loadednachos.png" alt="Loaded nachos">
+        <div class="card-body">
+          <span class="size-badge">Hot Food</span>
+          <h3>Loaded Nachos</h3>
+          <p>Loaded nachos with savory toppings for a hearty snack.</p>
+          <div class="product-price">$8.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_loaded_nachos', 'Loaded Nachos', 800)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="mintice.png" alt="Mint water ice">
+        <div class="card-body">
+          <span class="size-badge">Water Ice</span>
+          <h3>Mint Water Ice</h3>
+          <p>A cool mint-flavored water ice option for a refreshing treat.</p>
+          <div class="product-price">$4.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_mint_water_ice', 'Mint Water Ice', 400)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="oreoand.png" alt="Oreo dessert">
+        <div class="card-body">
+          <span class="size-badge">Dessert</span>
+          <h3>Oreo Dessert</h3>
+          <p>A creamy frozen dessert finished with crunchy Oreo pieces.</p>
+          <div class="product-price">$7.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_oreo_dessert', 'Oreo Dessert', 700)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="puffff.png" alt="Puff pastry dessert">
+        <div class="card-body">
+          <span class="size-badge">Dessert</span>
+          <h3>Puff Pastry Treat</h3>
+          <p>A flaky pastry dessert to pair with your favorite frozen treat.</p>
+          <div class="product-price">$6.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_puff_pastry', 'Puff Pastry Treat', 600)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="sourgelati.png" alt="Sour gelati">
+        <div class="card-body">
+          <span class="size-badge">Gelati</span>
+          <h3>Sour Gelati</h3>
+          <p>Sour water ice layered with smooth soft serve ice cream.</p>
+          <div class="product-price">$5.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_sour_gelati', 'Sour Gelati', 500)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="sourrainbowwaterice.png" alt="Sour rainbow water ice">
+        <div class="card-body">
+          <span class="size-badge">Water Ice</span>
+          <h3>Sour Rainbow Water Ice</h3>
+          <p>A colorful water ice blend with a bright sour finish.</p>
+          <div class="product-price">$4.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_sour_rainbow', 'Sour Rainbow Water Ice', 400)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="sourwi.png" alt="Sour water ice">
+        <div class="card-body">
+          <span class="size-badge">Water Ice</span>
+          <h3>Sour Water Ice</h3>
+          <p>A tangy water ice treat for fans of bold, sour flavors.</p>
+          <div class="product-price">$4.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_sour_water_ice', 'Sour Water Ice', 400)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="sundae.jpeg" alt="Ice cream sundae">
+        <div class="card-body">
+          <span class="size-badge">Sundae</span>
+          <h3>Classic Sundae</h3>
+          <p>Soft serve topped with a selection of sweet sundae toppings.</p>
+          <div class="product-price">$6.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_classic_sundae', 'Classic Sundae', 600)">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="waffle.jpeg" alt="Ice cream waffle">
+        <div class="card-body">
+          <span class="size-badge">Waffle</span>
+          <h3>Ice Cream Waffle</h3>
+          <p>A warm waffle paired with cool, creamy soft serve ice cream.</p>
+          <div class="product-price">$8.00</div>
+          <div class="add-form">
+            <input type="number" class="qty-input" value="1" min="1" max="99">
+            <button class="btn btn-primary" onclick="addToCart(this, 'featured_ice_cream_waffle', 'Ice Cream Waffle', 800)">Add</button>
           </div>
         </div>
       </div>

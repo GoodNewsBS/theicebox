@@ -309,7 +309,7 @@
       const email    = document.getElementById('customer-email').value || '';
 
       // Call Netlify function to create PaymentIntent
-      const res = await fetch('/.netlify/functions/create-payment', {
+      const res = await fetch('/create-payment', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ amount: total, items, customerEmail: email }),
