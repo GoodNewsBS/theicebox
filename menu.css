@@ -43,28 +43,36 @@ body {
 .offcanvas-body {
   font-family: "Ranchers", system-ui;
   font-size: 1.4rem;
-  color: rgb(51, 206, 255);
-  background-color: wheat;
+  color: rgb(249, 208, 3);
+  background: linear-gradient(#9a11b2);
 }
 
 .offcanvas-header {
   font-family: "Ranchers", system-ui;
   font-size: 1.5rem;
-  color: rgb(51, 206, 255);
-  background-color: wheat;
+  color: rgb(249, 208, 3);
+  background: linear-gradient(to right, #430a78, #9a11b2);
+}
+
+.offcanvas-title {
+  color: rgb(249, 208, 3);
 }
 
 .nav-item,
 .nav-link {
   font-family: "Ranchers", system-ui;
   font-size: 1.4rem;
-  color: rgb(51, 206, 255);
+  color: rgb(249, 208, 3);
+}
+
+.dropdown-menu {
+  background-color: #9a11b2;
 }
 
 .dropdown-item {
   font-family: "Ranchers", system-ui;
   font-size: 1.3rem;
-  color: rgb(51, 206, 255);
+  color: rgb(249, 208, 3);
 }
 
 /* =====================
