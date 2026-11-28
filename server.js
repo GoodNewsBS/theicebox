@@ -1,9 +1,13 @@
 // server.js — IceBox Frozen Treats (Express on Heroku)
 // Serves the website files (HTML, CSS, images) and handles Stripe payments.
+
 require('dotenv').config();            // reads .env locally; Heroku uses Config Vars
 const express = require('express');
 const path    = require('path');
-const stripe  = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const stripe = process.env.STRIPE_SECRET_KEY
+  ? require('stripe')(process.env.STRIPE_SECRET_KEY)
+  : null;
+if (!stripe) console.warn('STRIPE_SECRET_KEY is not set. Payments are disabled.');
 
 const app  = express();
 const PORT = process.env.PORT || 3000; // Heroku sets PORT automatically
