@@ -14,54 +14,62 @@
 
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            <nav class="navbar ">
-                <div class="container-fluid">
-                  <a class="navbar-brand" href="index.html" id="brand">
-                    <img src="icebox.jpg" alt="Logo" width="100" height=100" class="d-inline-block align-text-center ">
-                    </a>
-                </div>
-              </nav>
+    <nav class="navbar sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">
+  <img src="iceboxbg.jpg" alt="Logo" width="150" height="150">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">The Icebox Frozen Treats</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+           <a class="nav-link" href="cart.html">Pick-up</a>
+          </li>
+            <li class="nav-item">
+            <a class="nav-link" href="cart.html">Catering</a>
+          </li>
+            <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#">Door Dash</a>
+          </li>
 
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class= "nav-link" href="icebox.html" id="brand">Home</a>
+            <li class="nav-item">
+            <a class="nav-link" href="#">Uber Eats</a>
+          </li>            
+            <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Menu
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="waterice.html">Water Ice</a></li>
+              <li><a class="dropdown-item" href="icecream.html">Ice Cream</a></li>
+
+                <li><a class="dropdown-item" href="hot-food.html">Hot food</a></li>                
+              <li>
+                <hr class="dropdown-divider">
               </li>
-                  <li class="nav-item">
-                    <a class= "nav-link" href="#" id="brand">Locations</a>
-                  </li>
-                  <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="menu.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="brand">
-                      Menu
-                    </a>
-                    <ul class="dropdown-menu">
-                      <li><a class="dropdown-item" href="waterice.html">Water Ice</a></li>
-                      <li><a class="dropdown-item" href="icecream.html">Ice cream</a></li>
-                     <li><a class="dropdown-item" href="Milkshakes.html">Milkshakes</a></li>
-                     <li><a class="dropdown-item" href="Gelati.html">Gelati(s)</a></li>
-                     <li class="nav-item">
-                        <a class="dropdown-item" href="Hot Food.html">Hot Food</a>
-                      </li>
-                      <li><hr class="dropdown-divider"></li>
-                      <li><a class="dropdown-item" href="Candy.html">Candy</a></li>
-                    </ul>
-                  </li> <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="brand">
-                      Order Now
-                    </a>
-              <ul class="dropdown-menu">
-                <a class="dropdown-item" href="#" id="brand">Pick Up</a>
-              
-              <li class="nav-item">
-                <a class="nav-link" href="" id="brand">Catering</a>
-              </li>
-              </ul>
-              <li class="nav-item">
-                <a class="nav-link" href="contact.html" id="brand">Contact</a>
-
-
+              <li><a class="dropdown-item" href="gelati.html">Gelati(s)</a></li>
+             <li><a class="dropdown-item" href="milkshakes.html">More Desserts</a>
+             </li>               
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
        <div class="card mb-3">
   <img src="gbicecream.png" class="card-img-top" alt="...">
   <div class="card-body">
