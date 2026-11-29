@@ -206,6 +206,10 @@ main {
   border-radius: 0.5em;
 }
 
+.ice-cream-page .card-img-top {
+  object-fit: contain;
+}
+
 .card h5 {
   font-size: clamp(1.2rem, 5cqi, 1.8rem);
 }
