@@ -202,7 +202,7 @@ main {
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 0.5em;
 }
 
