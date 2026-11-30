@@ -85,6 +85,8 @@ app.use((req, res, next) => {
 
 // ── Serve the website: HTML, CSS and images from the project root ──
 // Dotfiles such as .env are ignored by default.
+app.get(['/icecream.html', '/icecream', '/ice-cream'], (req, res) =>
+  res.redirect(301, '/ice-cream.html'));
 app.use(express.static(__dirname, { dotfiles: 'ignore', extensions: ['html'] }));
 
 // ── Home page ──
