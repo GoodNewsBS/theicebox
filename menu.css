@@ -228,6 +228,62 @@ main {
   height: auto;
 }
 
+.menu-order-controls {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.menu-order-price {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.menu-order-note,
+.menu-order-status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.menu-order-field {
+  display: grid;
+  gap: 0.3rem;
+  color: #242424;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.menu-order-select,
+.menu-order-quantity {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #55411e;
+  border-radius: 0.4rem;
+  background-color: #fff;
+  color: #242424;
+  font: inherit;
+}
+
+.menu-order-action {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 0.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.menu-order-button {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.5em 0.75em;
+}
+
+.menu-order-error {
+  color: #8b0000;
+}
+
 /* =====================
    ORDER BUTTON WRAPPER
    ===================== */
