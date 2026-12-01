@@ -128,6 +128,38 @@ main {
   }
 }
 
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.cat-tab {
+  padding: 0.4em 1.1em;
+  border: 1px solid rgba(48, 194, 239, 0.4);
+  border-radius: 2em;
+  background: rgba(255, 255, 255, 0.15);
+  color: rgb(48, 194, 239);
+  cursor: pointer;
+  font-family: "Ranchers", system-ui;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cat-tab:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.cat-tab.active {
+  border-color: rgb(48, 194, 239);
+  background: rgb(48, 194, 239);
+  color: #004a6e;
+}
+
 /* ================================================
    3. CARD GRID
    The core responsive grid used on all menu pages.
