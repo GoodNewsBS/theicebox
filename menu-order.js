@@ -36,6 +36,30 @@
     element.setAttribute('role', isError ? 'alert' : 'status');
   }
 
+  function updateCartBadges() {
+    let count;
+    try {
+      const cart = JSON.parse(localStorage.getItem('icebox_cart') || '[]');
+      if (!Array.isArray(cart)) {
+        throw new TypeError('The saved cart is not a valid item list.');
+      }
+      count = cart.reduce((total, item) => {
+        const quantity = Number(item.qty);
+        if (!Number.isInteger(quantity) || quantity < 0) {
+          throw new TypeError('The saved cart has an invalid item quantity.');
+        }
+        return total + quantity;
+      }, 0);
+    } catch (error) {
+      console.error('Unable to read cart quantities for the navbar.', error);
+      count = null;
+    }
+
+    document.querySelectorAll('[data-cart-count]').forEach((badge) => {
+      badge.textContent = count === null ? '(?)' : `(${count})`;
+    });
+  }
+
   function addToCart(card, title, quantityInput, status, optionSelect, fixedPrice) {
     const quantity = quantityInput.valueAsNumber;
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
@@ -74,6 +98,7 @@
 
       localStorage.setItem('icebox_cart', JSON.stringify(cart));
       quantityInput.value = '1';
+      updateCartBadges();
       showMessage(status, `${quantity} × ${itemName} added to cart.`);
     } catch (error) {
       console.error('Unable to add this menu item to the cart.', error);
@@ -203,4 +228,6 @@
     controls.append(status);
     card.append(controls);
   });
+
+  updateCartBadges();
 })();

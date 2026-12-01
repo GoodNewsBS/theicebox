@@ -34,6 +34,28 @@ body {
   color: rgb(51, 206, 255);
 }
 
+.navbar-cart {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid rgb(217, 176, 255);
+  border-radius: 1rem;
+  background-color: rgb(100, 61, 136);
+  color: rgb(231, 206, 255);
+  font-family: "Ranchers", system-ui;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-cart:focus-visible {
+  outline: 3px solid rgb(249, 208, 3);
+  outline-offset: 2px;
+}
+
 .ranchers-regular {
   font-family: "Ranchers", system-ui;
   font-weight: 400;
