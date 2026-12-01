@@ -128,6 +128,14 @@
       note.className = 'menu-order-note';
       note.textContent = 'Please ask us for the current price.';
       controls.append(note);
+
+      const button = document.createElement('button');
+      button.className = 'button-glow menu-order-button';
+      button.type = 'button';
+      button.textContent = 'Add to Cart';
+      button.disabled = true;
+      button.setAttribute('aria-label', `Add ${title} to cart (unavailable until priced)`);
+      controls.append(button);
       card.append(controls);
       return;
     }
